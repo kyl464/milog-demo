@@ -1,0 +1,43 @@
+# --- Dependencies ---
+**/node_modules/
+**/vendor/
+
+# --- Next.js / Frontend ---
+frontend/.next/
+frontend/out/
+frontend/build/
+frontend/dist/
+frontend/npm-debug.log*
+frontend/yarn-debug.log*
+frontend/yarn-error.log*
+
+# --- Go / Backend ---
+backend-go/server.exe
+backend-go/milog-backend
+**/bin/
+**/obj/
+
+# --- Environment Secrets ---
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+frontend/.env.local
+backend-go/.env
+
+*.sql
+
+# --- IDEs / Editors ---
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# --- Temporary / Logs ---
+*.log
+notes.txt
+tmp/
+temp/
