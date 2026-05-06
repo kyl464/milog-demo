@@ -34,14 +34,18 @@ export function LayoutProvider({ children }: { children: React.ReactNode }) {
         return;
       }
 
-      // 2. Handle Desktop Blocking
+      // 2. Handle Desktop Blocking & Mobile Unblocking
       if (!isMobile) {
         const allowedRoutes = ['/', '/blocked'];
-        // Normalize pathname (remove trailing slashes)
         const normalizedPath = pathname === '/' ? '/' : pathname.replace(/\/$/, '');
         
         if (!allowedRoutes.includes(normalizedPath)) {
           router.replace('/blocked');
+        }
+      } else {
+        // If we are on the blocked page but now on mobile, redirect to dashboard
+        if (pathname === '/blocked') {
+          router.replace('/dashboard');
         }
       }
     }
